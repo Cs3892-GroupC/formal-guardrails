@@ -1,0 +1,15 @@
+{
+  "mode": "demo",
+  "benchmark_file": "benchmark.csv",
+  "benchmark_sha256": "853e3f87dc76e4e0b259e67e88c8ebc55e93a5250f9925943862ee65d8e62fc9",
+  "prediction_file": "demo_predictions.csv",
+  "prediction_sha256": "dd4e0fdb78d616be496bba037c148cfe2570b4ed7ac964029c459efde068c912",
+  "n_cases": 240,
+  "methods": [
+    "demo_heuristic",
+    "demo_llm_judge",
+    "demo_z3"
+  ],
+  "label_meaning": "INVALID is the positive class; 3-way accuracy includes system failures as wrong",
+  "important": "SYNTHETIC DEMO predictions: no real methods executed"
+}
