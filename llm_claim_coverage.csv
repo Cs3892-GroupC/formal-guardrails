@@ -1,0 +1,10 @@
+domain,split,n_original,n_retained_claims,n_llm_abstain,claim_coverage,llm_abstention_rate,n_gold_unknown,n_unknown_llm_abstain
+ALL,ALL,240,193,47,0.80417,0.19583,48,38
+FMLA,ALL,120,96,24,0.8,0.2,24,24
+HONOR_CODE,ALL,120,97,23,0.80833,0.19167,24,14
+ALL,dev,50,42,8,0.84,0.16,10,8
+ALL,test,190,151,39,0.79474,0.20526,38,30
+FMLA,dev,25,20,5,0.8,0.2,5,5
+FMLA,test,95,76,19,0.8,0.2,19,19
+HONOR_CODE,dev,25,22,3,0.88,0.12,5,3
+HONOR_CODE,test,95,75,20,0.78947,0.21053,19,11

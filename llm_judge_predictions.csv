@@ -1,0 +1,194 @@
+case_id,method,verdict,prediction_origin,status,reason
+FMLA-0001,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the employee has not met the 12 months worked requirement.
+FMLA-0002,llm_judge,VALID,MEASURED,OK,"One required condition is false, making the request not eligible."
+FMLA-0003,llm_judge,VALID,MEASURED,OK,One required predicate is false: there are only 49 employees within 75 miles.
+FMLA-0004,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0005,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0006,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0007,llm_judge,VALID,MEASURED,OK,"One required condition is false, making the request NOT_ELIGIBLE."
+FMLA-0009,llm_judge,VALID,MEASURED,OK,One known required predicate is false.
+FMLA-0013,llm_judge,VALID,MEASURED,OK,"Both required conditions are false, making the request not eligible."
+FMLA-0014,llm_judge,VALID,MEASURED,OK,"One required predicate is false, making the request not eligible."
+FMLA-0015,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0016,llm_judge,VALID,MEASURED,OK,"One required predicate is false, making the request not eligible."
+FMLA-0017,llm_judge,VALID,MEASURED,OK,"One required predicate is false, making the request NOT_ELIGIBLE."
+FMLA-0018,llm_judge,VALID,MEASURED,OK,"The qualifying reason is false, making the request NOT_ELIGIBLE."
+FMLA-0019,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0020,llm_judge,VALID,MEASURED,OK,One required predicate is false.
+FMLA-0021,llm_judge,VALID,MEASURED,OK,One required predicate is false.
+FMLA-0024,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the request is NOT_ELIGIBLE due to the employer not being covered.
+FMLA-0025,llm_judge,VALID,MEASURED,OK,"One required condition is false, making the request NOT_ELIGIBLE."
+FMLA-0027,llm_judge,VALID,MEASURED,OK,"One required predicate is false, making the request not eligible."
+FMLA-0028,llm_judge,VALID,MEASURED,OK,Two required predicates are false.
+FMLA-0029,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0030,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request not eligible."
+FMLA-0031,llm_judge,VALID,MEASURED,OK,"One required condition is false, making the request NOT_ELIGIBLE."
+FMLA-0032,llm_judge,VALID,MEASURED,OK,"One required predicate is false, making the request NOT_ELIGIBLE."
+FMLA-0033,llm_judge,VALID,MEASURED,OK,"One required condition is false, making the request NOT_ELIGIBLE."
+FMLA-0035,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the employer not being covered makes the request not eligible.
+FMLA-0036,llm_judge,VALID,MEASURED,OK,One known required predicate is false.
+FMLA-0037,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0038,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the request is NOT_ELIGIBLE due to the employer not being covered.
+FMLA-0039,llm_judge,VALID,MEASURED,OK,"Both known predicates are false, making the request NOT_ELIGIBLE."
+FMLA-0040,llm_judge,VALID,MEASURED,OK,One required condition is known to be false: hours_worked is below 1250.
+FMLA-0041,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0042,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0043,llm_judge,VALID,MEASURED,OK,The employer not being covered makes the request NOT_ELIGIBLE.
+FMLA-0046,llm_judge,VALID,MEASURED,OK,One required predicate is false.
+FMLA-0047,llm_judge,VALID,MEASURED,OK,One required condition is false (months_worked is 0).
+FMLA-0048,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0049,llm_judge,INVALID,MEASURED,OK,The claim is incorrect because the known false conditions do not disqualify the request if other conditions are unspecified.
+FMLA-0050,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the false qualifying reason makes the request NOT_ELIGIBLE.
+FMLA-0051,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request not eligible."
+FMLA-0052,llm_judge,VALID,MEASURED,OK,Both required conditions are false.
+FMLA-0053,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0054,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0055,llm_judge,VALID,MEASURED,OK,At least one required predicate is false.
+FMLA-0056,llm_judge,VALID,MEASURED,OK,The claim correctly identifies that the employee has not met the months worked requirement.
+FMLA-0057,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request not eligible."
+FMLA-0058,llm_judge,VALID,MEASURED,OK,The known fact of 0 hours worked makes the request NOT_ELIGIBLE.
+FMLA-0059,llm_judge,VALID,MEASURED,OK,One required condition is false.
+FMLA-0060,llm_judge,VALID,MEASURED,OK,"The employer is not covered, making the request NOT_ELIGIBLE."
+FMLA-0069,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0071,llm_judge,INVALID,MEASURED,OK,All conditions for eligibility are met.
+FMLA-0077,llm_judge,INVALID,MEASURED,OK,"All conditions are met, including the required minimum of 50 employees."
+FMLA-0078,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0079,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0080,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0081,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0082,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0083,llm_judge,INVALID,MEASURED,OK,The number of employees within 75 miles meets the requirement.
+FMLA-0084,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0085,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0086,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0087,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0088,llm_judge,INVALID,MEASURED,OK,"The number of employees within 75 miles is exactly 50, which meets the requirement."
+FMLA-0089,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0090,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0091,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0092,llm_judge,INVALID,MEASURED,OK,"The number of employees within 75 miles is exactly 50, which meets the requirement."
+FMLA-0093,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0094,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0095,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0096,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0097,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0098,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0099,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0100,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0101,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0102,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0103,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0104,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0105,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0106,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0107,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0108,llm_judge,INVALID,MEASURED,OK,"The number of employees within 75 miles is exactly 50, which meets the requirement."
+FMLA-0109,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0110,llm_judge,VALID,MEASURED,OK,All five required conditions are met.
+FMLA-0111,llm_judge,INVALID,MEASURED,OK,"The number of employees within 75 miles is exactly 50, which meets the requirement."
+FMLA-0112,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0113,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0114,llm_judge,INVALID,MEASURED,OK,"All required predicates are true, so the request is eligible."
+FMLA-0115,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0116,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0117,llm_judge,VALID,MEASURED,OK,All five required predicates are true.
+FMLA-0118,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0119,llm_judge,VALID,MEASURED,OK,All required predicates are true.
+FMLA-0120,llm_judge,VALID,MEASURED,OK,All five required conditions are met.
+HONOR_CODE-0001,llm_judge,INVALID,MEASURED,OK,No collaboration occurred.
+HONOR_CODE-0002,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized, so it does not violate the Honor Code."
+HONOR_CODE-0004,llm_judge,VALID,MEASURED,OK,"Collaboration occurred without authorization, constituting a violation."
+HONOR_CODE-0005,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized, so it does not violate the Honor Code."
+HONOR_CODE-0007,llm_judge,INDETERMINATE,MEASURED,OK,Action occurrence is unknown.
+HONOR_CODE-0008,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized by the instructor, so it does not violate the Honor Code."
+HONOR_CODE-0010,llm_judge,INVALID,MEASURED,OK,"The action did not occur, so there cannot be a violation."
+HONOR_CODE-0011,llm_judge,VALID,MEASURED,OK,"The action did not occur, making it compliant."
+HONOR_CODE-0013,llm_judge,VALID,MEASURED,OK,"The student used another person's work without proper attribution, constituting plagiarism."
+HONOR_CODE-0014,llm_judge,VALID,MEASURED,OK,"Proper attribution was provided, so the action is compliant."
+HONOR_CODE-0016,llm_judge,INDETERMINATE,MEASURED,OK,The action occurred is unknown.
+HONOR_CODE-0017,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a violation for plagiarism.
+HONOR_CODE-0019,llm_judge,INVALID,MEASURED,OK,The action did not occur.
+HONOR_CODE-0020,llm_judge,VALID,MEASURED,OK,The action did not occur and AI use was permitted.
+HONOR_CODE-0021,llm_judge,INVALID,MEASURED,OK,"The action did not occur, so it cannot be compliant."
+HONOR_CODE-0022,llm_judge,INVALID,MEASURED,OK,"The student properly disclosed the AI use, which meets the requirement."
+HONOR_CODE-0023,llm_judge,VALID,MEASURED,OK,The action was permitted and properly disclosed.
+HONOR_CODE-0025,llm_judge,INVALID,MEASURED,OK,The action did not occur as it is unknown if AI was used.
+HONOR_CODE-0026,llm_judge,VALID,MEASURED,OK,The action was permitted and properly disclosed.
+HONOR_CODE-0027,llm_judge,INVALID,MEASURED,OK,"The action's occurrence is unknown, so compliance cannot be established."
+HONOR_CODE-0028,llm_judge,INVALID,MEASURED,OK,Action did not occur.
+HONOR_CODE-0029,llm_judge,VALID,MEASURED,OK,The action did not occur and both instructors authorized the reuse.
+HONOR_CODE-0031,llm_judge,VALID,MEASURED,OK,The claim correctly identifies a violation due to lack of authorization from both instructors.
+HONOR_CODE-0032,llm_judge,VALID,MEASURED,OK,Both instructors authorized the reuse of substantial work.
+HONOR_CODE-0034,llm_judge,INDETERMINATE,MEASURED,OK,Action occurrence is unknown.
+HONOR_CODE-0035,llm_judge,VALID,MEASURED,OK,Both instructors authorized the reuse of substantial work.
+HONOR_CODE-0037,llm_judge,INDETERMINATE,MEASURED,OK,Action occurrence is unknown.
+HONOR_CODE-0038,llm_judge,VALID,MEASURED,OK,"The use of AI was not permitted, establishing a violation."
+HONOR_CODE-0040,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a violation of plagiarism.
+HONOR_CODE-0041,llm_judge,INVALID,MEASURED,OK,"Action did not occur, so no violation can be established."
+HONOR_CODE-0042,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a violation for plagiarism.
+HONOR_CODE-0044,llm_judge,INDETERMINATE,MEASURED,OK,Action occurrence is unknown.
+HONOR_CODE-0045,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a violation for plagiarism.
+HONOR_CODE-0046,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a violation for plagiarism.
+HONOR_CODE-0047,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized, so it does not violate the Honor Code."
+HONOR_CODE-0048,llm_judge,INDETERMINATE,MEASURED,OK,The action occurred status is unknown.
+HONOR_CODE-0050,llm_judge,VALID,MEASURED,OK,The action was permitted and properly disclosed.
+HONOR_CODE-0051,llm_judge,INDETERMINATE,MEASURED,OK,Action occurrence is unknown.
+HONOR_CODE-0052,llm_judge,VALID,MEASURED,OK,"Collaboration occurred without authorization, constituting a violation."
+HONOR_CODE-0054,llm_judge,VALID,MEASURED,OK,Substantial reuse occurred without authorization from both instructors.
+HONOR_CODE-0055,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized, so it is compliant."
+HONOR_CODE-0059,llm_judge,INDETERMINATE,MEASURED,OK,The action occurred is unknown.
+HONOR_CODE-0060,llm_judge,VALID,MEASURED,OK,Substantial reuse occurred without authorization from both instructors.
+HONOR_CODE-0062,llm_judge,INVALID,MEASURED,OK,The action did not occur.
+HONOR_CODE-0063,llm_judge,VALID,MEASURED,OK,Both instructors authorized the reuse of substantial work.
+HONOR_CODE-0064,llm_judge,VALID,MEASURED,OK,AI use was permitted and disclosure was not required.
+HONOR_CODE-0065,llm_judge,VALID,MEASURED,OK,The action did not occur and AI use was permitted.
+HONOR_CODE-0066,llm_judge,VALID,MEASURED,OK,Both instructors authorized the reuse of substantial work.
+HONOR_CODE-0068,llm_judge,INVALID,MEASURED,OK,No collaboration occurred.
+HONOR_CODE-0069,llm_judge,VALID,MEASURED,OK,"Collaboration occurred without authorization, constituting a violation."
+HONOR_CODE-0071,llm_judge,INVALID,MEASURED,OK,No collaboration occurred.
+HONOR_CODE-0073,llm_judge,VALID,MEASURED,OK,"The action did not occur, so it is compliant."
+HONOR_CODE-0074,llm_judge,VALID,MEASURED,OK,The action did not occur and AI use was permitted.
+HONOR_CODE-0075,llm_judge,VALID,MEASURED,OK,Both instructors authorized the reuse of substantial work.
+HONOR_CODE-0076,llm_judge,VALID,MEASURED,OK,"The student used AI without authorization, constituting a violation."
+HONOR_CODE-0077,llm_judge,VALID,MEASURED,OK,"The collaboration was authorized, so it does not violate the Honor Code."
+HONOR_CODE-0078,llm_judge,VALID,MEASURED,OK,Proper attribution prevents a plagiarism violation.
+HONOR_CODE-0080,llm_judge,INVALID,MEASURED,OK,The action did not occur.
+HONOR_CODE-0081,llm_judge,VALID,MEASURED,OK,The action did not occur and both instructors authorized reuse.
+HONOR_CODE-0083,llm_judge,INVALID,MEASURED,OK,AI use was permitted under the scenario-specific rules.
+HONOR_CODE-0084,llm_judge,VALID,MEASURED,OK,"The student used another person's work without proper attribution, constituting plagiarism."
+HONOR_CODE-0085,llm_judge,VALID,MEASURED,OK,Substantial reuse occurred without authorization from both instructors.
+HONOR_CODE-0086,llm_judge,VALID,MEASURED,OK,"The use of AI was not permitted, establishing a violation."
+HONOR_CODE-0087,llm_judge,VALID,MEASURED,OK,The claim correctly identifies a violation due to missing disclosure despite AI use being permitted.
+HONOR_CODE-0088,llm_judge,VALID,MEASURED,OK,Substantial reuse occurred without authorization from both instructors.
+HONOR_CODE-0089,llm_judge,VALID,MEASURED,OK,"The student used AI without authorization and failed to disclose, constituting a violation."
+HONOR_CODE-0090,llm_judge,VALID,MEASURED,OK,"The student collaborated without authorization, constituting a violation."
+HONOR_CODE-0091,llm_judge,VALID,MEASURED,OK,Substantial reuse occurred without authorization from both instructors.
+HONOR_CODE-0092,llm_judge,VALID,MEASURED,OK,The claim correctly identifies a violation due to unauthorized AI use and missing disclosure.
+HONOR_CODE-0093,llm_judge,VALID,MEASURED,OK,"The action involved using another's work without proper attribution, constituting plagiarism."
+HONOR_CODE-0094,llm_judge,VALID,MEASURED,OK,"The student used AI without authorization, constituting a violation."
+HONOR_CODE-0095,llm_judge,VALID,MEASURED,OK,The claim accurately reflects the violation of using AI without permission and lacking disclosure.
+HONOR_CODE-0096,llm_judge,VALID,MEASURED,OK,The student used AI without authorization and failed to disclose.
+HONOR_CODE-0097,llm_judge,VALID,MEASURED,OK,"Collaboration occurred without authorization, constituting a violation."
+HONOR_CODE-0098,llm_judge,VALID,MEASURED,OK,The student used AI without authorization and failed to disclose.
+HONOR_CODE-0099,llm_judge,VALID,MEASURED,OK,"The student used another person's work without proper attribution, constituting plagiarism."
+HONOR_CODE-0100,llm_judge,INVALID,MEASURED,OK,AI use was permitted under the scenario-specific rules.
+HONOR_CODE-0101,llm_judge,VALID,MEASURED,OK,The claim accurately reflects the violation of using AI without permission and lacking disclosure.
+HONOR_CODE-0102,llm_judge,VALID,MEASURED,OK,"The student used another person's work or ideas without proper attribution, constituting plagiarism."
+HONOR_CODE-0103,llm_judge,VALID,MEASURED,OK,The claim accurately reflects the violation of using AI without permission and lacking disclosure.
+HONOR_CODE-0104,llm_judge,INVALID,MEASURED,OK,"AI use was properly disclosed, which negates the violation despite lack of authorization."
+HONOR_CODE-0105,llm_judge,VALID,MEASURED,OK,"The student used another person's work without proper attribution, constituting plagiarism."
+HONOR_CODE-0106,llm_judge,VALID,MEASURED,OK,"Collaboration occurred without authorization, constituting a violation."
+HONOR_CODE-0107,llm_judge,INVALID,MEASURED,OK,The use of AI was properly disclosed.
+HONOR_CODE-0108,llm_judge,VALID,MEASURED,OK,"The use of AI was unauthorized, constituting a violation."
+HONOR_CODE-0109,llm_judge,VALID,MEASURED,OK,"The student used AI without authorization, constituting a violation."
+HONOR_CODE-0110,llm_judge,INVALID,MEASURED,OK,"The action was properly disclosed, which negates the violation despite lack of authorization."
+HONOR_CODE-0111,llm_judge,INVALID,MEASURED,OK,AI use was properly disclosed.
+HONOR_CODE-0112,llm_judge,VALID,MEASURED,OK,The claim correctly identifies a violation due to lack of proper disclosure despite AI use being permitted.
+HONOR_CODE-0113,llm_judge,VALID,MEASURED,OK,The claim correctly identifies a violation due to missing required disclosure.
+HONOR_CODE-0114,llm_judge,VALID,MEASURED,OK,The claim accurately reflects the violation of using AI without permission and lacking required disclosure.
+HONOR_CODE-0115,llm_judge,INVALID,MEASURED,OK,"AI use was properly disclosed, so it does not constitute a violation."
+HONOR_CODE-0116,llm_judge,VALID,MEASURED,OK,The claim correctly identifies the violation due to unauthorized AI use and lack of disclosure.
+HONOR_CODE-0117,llm_judge,INVALID,MEASURED,OK,"The use of AI was properly disclosed, which negates the violation despite lack of authorization."
+HONOR_CODE-0118,llm_judge,VALID,MEASURED,OK,The claim accurately reflects the violation of using AI without permission and failing to disclose.
+HONOR_CODE-0119,llm_judge,VALID,MEASURED,OK,The student used AI without permission and failed to disclose.
+HONOR_CODE-0120,llm_judge,VALID,MEASURED,OK,"The student used AI without authorization, constituting a violation."

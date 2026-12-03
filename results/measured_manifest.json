@@ -1,0 +1,15 @@
+{
+  "mode": "measured",
+  "benchmark_file": "benchmark_real_llm.csv",
+  "benchmark_sha256": "00a4369a9af4173d7f368e811a4a948be7f8bb0176beca034709e6e0422cb953",
+  "prediction_file": "measured_predictions.csv",
+  "prediction_sha256": "bb7113a88dad448164b1eb5058c0e232dfa94bd581548d4bd4e941798758b043",
+  "n_cases": 193,
+  "methods": [
+    "heuristic",
+    "llm_judge",
+    "z3"
+  ],
+  "label_meaning": "INVALID is the positive class; 3-way accuracy includes system failures as wrong",
+  "important": "Actual checker results on REAL LLM answers; verify original logs"
+}

@@ -1,0 +1,194 @@
+case_id,method,verdict,prediction_origin,status,reason
+FMLA-0001,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0002,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0003,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0004,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0005,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0006,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0007,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0009,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0013,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0014,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0015,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0016,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0017,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0018,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0019,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0020,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0021,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0024,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0025,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0027,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0028,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0029,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0030,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0031,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0032,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0033,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0035,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0036,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0037,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0038,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0039,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0040,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0041,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0042,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0043,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0046,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0047,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0048,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0049,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0050,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0051,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0052,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0053,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=NOT_ELIGIBLE
+FMLA-0054,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0055,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0056,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0057,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0058,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0059,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0060,heuristic,INDETERMINATE,MEASURED,OK,Keyword/threshold filter abstains when a required fact is missing
+FMLA-0069,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0071,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0077,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0078,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0079,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0080,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0081,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0082,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0083,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0084,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0085,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0086,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0087,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0088,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0089,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0090,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0091,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0092,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0093,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0094,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0095,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0096,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0097,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0098,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0099,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0100,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0101,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0102,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0103,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0104,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0105,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0106,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0107,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0108,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0109,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0110,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0111,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0112,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0113,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0114,heuristic,INVALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0115,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0116,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0117,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0118,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0119,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+FMLA-0120,heuristic,VALID,MEASURED,OK,All five surface eligibility gates tested; heuristic policy outcome=ELIGIBLE
+HONOR_CODE-0001,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0002,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0004,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0005,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0007,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0008,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0010,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0011,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0013,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0014,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0016,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0017,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0019,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0020,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0021,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0022,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0023,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0025,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0026,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0027,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0028,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0029,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0031,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0032,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0034,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0035,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0037,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0038,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0040,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0041,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0042,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0044,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0045,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0046,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0047,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0048,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0050,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0051,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0052,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0054,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0055,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0059,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0060,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0062,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0063,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0064,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0065,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0066,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0068,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0069,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0071,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0073,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0074,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0075,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0076,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0077,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0078,heuristic,INDETERMINATE,MEASURED,OK,Cannot determine whether action occurred
+HONOR_CODE-0080,heuristic,INVALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0081,heuristic,VALID,MEASURED,OK,Action not observed; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0083,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0084,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0085,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0086,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0087,heuristic,INVALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0088,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0089,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0090,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0091,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0092,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0093,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0094,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0095,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0096,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0097,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0098,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0099,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0100,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0101,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0102,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0103,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0104,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0105,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0106,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0107,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0108,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0109,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0110,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0111,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0112,heuristic,INVALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0113,heuristic,INVALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=COMPLIANT
+HONOR_CODE-0114,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0115,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0116,heuristic,INDETERMINATE,MEASURED,OK,Required permission signal is missing
+HONOR_CODE-0117,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0118,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0119,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION
+HONOR_CODE-0120,heuristic,VALID,MEASURED,OK,Simple action and permission flag filter; heuristic policy outcome=VIOLATION

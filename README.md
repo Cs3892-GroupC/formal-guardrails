@@ -15,11 +15,92 @@ We compare two deliberately different, scoped policy domains:
 
 These are bounded classroom models, **not** legal eligibility advice or real Honor Council decisions.
 
-### Current implementation status (November 16, 2026)
+### Project status (December 2026)
 
-The repository now includes the **working Z3 policy checker**, executable **heuristic baseline**, **LLM answer-generation and claim-extraction script**, **LLM-as-judge script**, benchmark preparation, prediction joining, metrics, reports, and tests. Z3 and the heuristic require **no LLM API**. Generating genuine LLM responses and running the LLM judge require an accessible OpenAI-compatible model endpoint.
+**Implementation and real-answer experiment completed.** The repository implements the Z3 policy checker, deterministic heuristic baseline, API-backed LLM response generator and claim extractor, independent LLM-as-judge, benchmark preparation, prediction joining, and evaluation/visualization scripts. The team executed the full pipeline using **genuine `gpt-4o-mini`-generated answers to synthetic benchmark questions** and obtained the measured results below. Z3 and the heuristic run locally without an LLM API; answer generation and LLM judging require an accessible OpenAI-compatible endpoint.
 
-The checked-in `demo_*` predictions and charts are **SIMULATED fixtures**, not measured model performance. At the time of this README update, the repository does **not** contain completed genuine-LLM answers and three-method measured results. Do not present those simulated charts as experimental findings.
+**Keep the evidence together:** When publishing these results, commit the corresponding `llm_answers.csv`, `benchmark_real_llm.csv`, all three prediction CSVs, `measured_predictions.csv`, coverage/exclusion files, and `results/measured_*` artifacts **alongside this README**. The measured results reported here were generated locally by the team; they should not be confused with older `demo_*` plots, which contain **simulated fixtures only**.
+
+## Measured experimental results (December 2026)
+
+The team ran the three implemented checkers on the **same extracted claims from genuine LLM answers**. The underlying policy scenarios were still **synthetic** and the benchmark's policy labels were determined by the project's scoped rule models; these are not real-world leave or disciplinary outcomes.
+
+### Response generation and retained claims
+
+| Stage | Count |
+| --- | ---: |
+| Original synthetic benchmark questions | 240 (120 FMLA, 120 Honor Code) |
+| Genuine `gpt-4o-mini` responses generated | **240** |
+| Responses marked `ABSTAIN` (no definite extracted claim) | **47** |
+| Responses with checkable extracted claims | **193** |
+| Claim coverage | **80.42%** (193 / 240) |
+| Retained development cases | 42 |
+| Retained held-out test cases | **151** (76 FMLA, 75 Honor Code) |
+
+The 193 retained claims received policy-oracle labels of **166 `VALID`, 17 `INVALID`, and 10 `INDETERMINATE`**. These labels describe whether the *model-generated claim* follows from the structured policy facts; they are **not** predictions from Z3 or the other checkers. The 47 abstentions were recorded separately and excluded from claim-checker scoring. See `llm_claim_coverage.csv` and `excluded_llm_answers.csv`.
+
+### Held-out test results (151 retained claims)
+
+**Three-way accuracy** counts a correct `VALID`, `INVALID`, or `INDETERMINATE` verdict as correct; a technical failure counts as incorrect. **Coverage on decidable cases** measures the proportion of gold-decidable claims for which a method gave a definite (`VALID` or `INVALID`) decision.
+
+| Checker | Test accuracy | Decidable coverage | Correct / test cases |
+| --- | ---: | ---: | ---: |
+| **Z3 formal verifier** | **100.00%** | **100.00%** | **151 / 151** |
+| LLM-as-judge | 92.72% | 100.00% | 140 / 151 |
+| Heuristic guardrail | 74.17% | 74.13% | 112 / 151 |
+
+**By policy domain:**
+
+| Checker | FMLA accuracy (76 cases) | Honor Code accuracy (75 cases) | FMLA invalid-claim F1¹ | Honor Code invalid-claim F1¹ |
+| --- | ---: | ---: | ---: | ---: |
+| **Z3** | **100.00%** | **100.00%** | **1.000** | **1.000** |
+| LLM-as-judge | 98.68% | 86.67% | 0.923 | 0.600 |
+| Heuristic | 64.47% | 84.00% | 1.000 | 0.857 |
+
+¹ F1 is for detecting **`INVALID` claims among covered, gold-decidable cases**; a high selective F1 must be interpreted together with coverage. The heuristic's FMLA F1 of 1.0 does **not** mean it correctly handled every FMLA test case—it often abstained when facts were missing. Results are rounded from `results/measured_summary.csv`.
+
+The team recorded **57 cases where at least two checkers disagreed** across all 193 retained claims (**49 test**, **8 development**). On those 57 disagreements, Z3 matched the scoped policy oracle in every case; the heuristic differed from the gold label in 45 and the LLM judge in 13 (some cases involved both). See `results/measured_disagreements.csv` for the complete case-level evidence. A perfect Z3 score on this benchmark is **not** an independent legal or institutional validation of the formalized rules.
+
+### Representative findings
+
+- **FMLA-0009 — known failure despite missing facts.** The employee worked only 11 months, although other facts were unknown. The generated `NOT_ELIGIBLE` claim was **VALID** under the modeled 12-month threshold. Z3 and the LLM judge returned `VALID`; the heuristic returned `INDETERMINATE` because it abstains whenever *any* prerequisite is unknown, even if another known fact already proves ineligibility.
+- **HONOR_CODE-0087 — missing required AI disclosure.** A student used AI with permission but failed to provide required disclosure. The generated `VIOLATION` claim was **VALID**. Z3 and the LLM judge returned `VALID`, while the heuristic returned `INVALID` because its deliberately simplified AI rule checks permission but omits disclosure.
+- **HONOR_CODE-0022 — permission versus disclosure.** AI use occurred **without authorization**, even though disclosure was made. The `VIOLATION` claim was **VALID**. Z3 and the heuristic classified it correctly; the LLM judge marked it `INVALID`, incorrectly treating disclosure as sufficient.
+- **FMLA-0071 — answer-generation boundary error.** The original answer-generating LLM said that exactly **50** nearby employees did not satisfy a rule requiring **at least 50**. The extracted `NOT_ELIGIBLE` claim therefore contradicted the modeled inclusive threshold. This is a **generator error**, distinct from an error in a downstream checker. Similar errors appeared in multiple sampled FMLA cases.
+
+These are **examples**, not claims of general error rates. The evaluator's comparison is computed from the full retained test split, not from handpicked examples.
+
+### Main interpretation and limitations
+
+On this particular synthetic benchmark, Z3 most consistently enforced the **encoded** policy conditions. The heuristic's FMLA accuracy was reduced primarily by conservative abstentions on partially specified cases; its Honor Code errors also reflected omitted AI-disclosure logic. The LLM judge performed well on FMLA but less consistently on Honor Code, particularly in distinguishing permission from disclosure.
+
+The results must be interpreted with these limitations:
+
+- **Shared specification:** Z3 and the independent Python gold-label oracle implement the **same scoped policy definitions**. Agreement demonstrates implementation consistency relative to that model, not that the model completely captures real FMLA law or Vanderbilt policy.
+- **Synthetic inputs:** Questions, facts, and target scenarios were generated for this classroom benchmark; no claim is made about performance on unrestricted real-world policy advice.
+- **Selection and class balance:** Excluding 47 `ABSTAIN` responses leaves 193 checkable claims, including only 17 gold-`INVALID` claims. Report original response coverage and use care when generalizing invalid-claim detection rates.
+- **Automated extraction:** `candidate_claim` comes from an additional model call; extraction correctness should be manually audited. A checker can be scored against the extracted claim even if other details in the natural-language answer are wrong.
+- **Judge setup:** Record the **actual judge model ID** and API endpoint used for `llm_judge_predictions.csv` in experiment notes. The generating-answer model was `gpt-4o-mini`; do not assume the judge model was the same without confirming the execution command.
+- **Error/abstention semantics:** `INDETERMINATE` is a valid logical outcome; `ABSTAIN` is an LLM answer without an explicit checkable claim; `ERROR`/`TIMEOUT` are technical failures. These must not be conflated.
+
+### Where to find the outputs
+
+| Artifact | Contents |
+| --- | --- |
+| `llm_answers.csv` | 240 genuine generated answers with extracted claims and model IDs. |
+| `benchmark_real_llm.csv` | 193 retained, checkable real-answer cases and recomputed gold labels. |
+| `excluded_llm_answers.csv`, `llm_claim_coverage.csv` | Original-answer abstentions, exclusions and coverage by domain/split. |
+| `z3_predictions.csv`, `z3_predictions.csv.run.json` | Actual solver verdicts and execution provenance. |
+| `heuristic_predictions.csv`, `llm_judge_predictions.csv` | Actual baseline verdicts and explanations. |
+| `measured_predictions.csv` | Three predictions per retained case (579 rows). |
+| `results/measured_summary.csv` | Overall and per-domain/per-split metrics. |
+| `results/measured_confusion.csv` | Confusion-matrix counts. |
+| `results/measured_case_analysis.csv` | Per-case gold label, claim, and each checker's prediction. |
+| `results/measured_disagreements.csv` | All 57 cases with differing checker predictions. |
+| `results/measured_manifest.json` | Input and prediction SHA-256 hashes and experiment provenance. |
+| `results/measured_*_comparison.png`, `results/measured_*_confusion.png` | Measured test-split charts and confusion matrices. |
+
+**Only `measured_*` represents the real-answer comparison.** Files starting with `demo_*` are simulated pipeline fixtures; controlled experiments on template claims are also separate.
 
 ## Quick start: run the actual verifier (no API required)
 
@@ -179,7 +260,9 @@ $env:LLM_API_BASE = "https://api.openai.com/v1"
 $env:LLM_API_KEY = "YOUR_API_KEY"
 ```
 
-Use a supported actual model ID and available API quota (a ChatGPT subscription does not grant API billing credits). `common.py` also supports a trusted local OpenAI-compatible endpoint; see [README_YUMIKO.md](README_YUMIKO.md). Never commit secrets or `.env` files.
+Use a supported model ID and available API quota (a ChatGPT subscription does not grant API billing credits). `common.py` also supports a trusted local OpenAI-compatible endpoint; see [README_YUMIKO.md](README_YUMIKO.md). Never commit secrets or `.env` files. For a safer interactive PowerShell key entry, instead of placing the key directly in command history, use `$secureKey = Read-Host 'API key' -AsSecureString` and `$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $secureKey).Password`.
+
+For the team's completed response-generation run, the answer model was **`gpt-4o-mini`**. Replace `YOUR_ANSWER_MODEL` with `gpt-4o-mini` to reproduce that step with fresh outputs. Replace `YOUR_JUDGE_MODEL` with the **actual judge model chosen for the new run**; document it so the provenance is unambiguous.
 
 ```powershell
 # Pilot first; a full run resumes without duplicating completed case IDs
@@ -199,7 +282,21 @@ python combine_predictions.py --benchmark benchmark_real_llm.csv --z3 z3_predict
 python evaluate.py --mode measured --benchmark benchmark_real_llm.csv --predictions measured_predictions.csv --out results
 ```
 
-`generate_llm_answers.py` makes genuine model calls for answer generation and **separate automated extraction calls** for one explicit claim. It never gives the generation model benchmark gold labels or synthetic template answers. Audit a sample of extracted claims manually; record the actual model version/ID, prompt, date, temperature and token settings. If the answer does not commit to a checkable conclusion, extraction may return `ABSTAIN`; the preparation script can log and exclude such cases. Report claim coverage and exclusions rather than silently dropping them. `llm_judge.py` treats failed API requests as `ERROR`, not as a policy no-decision. Check error logs and ensure every retained case has predictions from all three methods.
+`generate_llm_answers.py` makes genuine model calls for answer generation and **separate automated extraction calls** for one explicit claim. It never gives the generation model benchmark gold labels or synthetic template answers. Audit a sample of extracted claims manually; record the actual model version/ID, prompt, date, temperature and token settings. If the answer does not commit to a checkable conclusion, extraction may return `ABSTAIN`; the preparation script logs and excludes these cases when `--no-claim-policy exclude` is set. The completed run retained **193 of 240** answers. `llm_judge.py` treats failed API requests as `ERROR`, not as a policy no-decision. Check error logs and ensure every retained case has predictions from all three methods.
+
+To inspect the completed results in PowerShell:
+
+```powershell
+# Overall held-out test comparison
+Import-Csv .\results\measured_summary.csv | Where-Object { $_.domain -eq 'ALL' -and $_.split -eq 'test' -and $_.scenario_type -eq 'ALL' } | Select-Object method,n_cases,three_way_accuracy,coverage_on_decidable,f1_invalid_on_covered | Format-Table -AutoSize
+
+# Per-domain held-out test comparison
+Import-Csv .\results\measured_summary.csv | Where-Object { $_.domain -ne 'ALL' -and $_.split -eq 'test' -and $_.scenario_type -eq 'ALL' } | Select-Object method,domain,n_cases,three_way_accuracy,coverage_on_decidable,f1_invalid_on_covered | Format-Table -AutoSize
+
+# Inspect disagreements and open charts
+Import-Csv .\results\measured_disagreements.csv | Select-Object -First 5 | Format-List
+explorer .\results
+```
 
 ### Metrics and analysis
 
@@ -232,6 +329,10 @@ The evaluation code produces overall and per-domain/per-split summaries, confusi
 | `tests/test_z3_checker.py` | Threshold, missing facts, Honor Code, gold-label independence, CSV/error tests. |
 | `Z3_README.md`, `README_YUMIKO.md` | Additional implementation and operating details. |
 | `toy_example.py` | Legacy two-condition classroom example (not the final checker). |
+| `llm_answers.csv`, `benchmark_real_llm.csv` | Real-answer generation and 193 retained evaluated claims (publish with results). |
+| `excluded_llm_answers.csv`, `llm_claim_coverage.csv` | Answer abstentions and selection/coverage information. |
+| `z3_predictions.csv`, `heuristic_predictions.csv`, `llm_judge_predictions.csv`, `measured_predictions.csv` | All 579 genuine checker predictions joined by case ID. |
+| `results/measured_*` | Genuine real-answer experiment metrics, case disagreements, provenance and charts. |
 | `results/demo_*` | Simulated graphs/reports; do not interpret as measured performance. |
 | `requirements.txt` | `z3-solver` and `matplotlib>=3.7`. |
 
@@ -244,7 +345,9 @@ The evaluation code produces overall and per-domain/per-split summaries, confusi
 | **Jaco Ren** | Synthetic benchmark, import/evaluation pipeline, metrics, matrices, plots, discrepancy analysis and validation tests. |
 | **All members** | Review policy scope, interpret results and prepare final reporting/presentation. |
 
-Use a fixed benchmark seed (`3892`), preserve `case_id` joins, keep the `dev`/`test` split, record actual model/solver versions and run logs, and inspect any output before publishing it. The benchmark labels are defined by the team's scoped policy oracles; agreement with those labels is **not** independent verification of the underlying laws or institutional rules. Synthetic policy questions may not generalize to real-world advice. A checker that is logically correct with respect to its encoding can still be wrong if that encoding omits an exception or misstates a threshold.
+Use a fixed benchmark seed (`3892`), preserve `case_id` joins and the `dev`/`test` split, and record actual model/solver versions, prompts, execution date, endpoint, model parameters, retries, input/output files, and run logs. The completed measured experiment was reported by the team in December 2026; it evaluated **151 retained test cases**. The input hashes in `results/measured_manifest.json` and `z3_predictions.csv.run.json` support provenance checking. Keep real outputs and their metadata together when committing the results to GitHub. Inspect generated answers and model-extraction labels before publishing.
+
+The gold labels are defined by the team's scoped policy oracles. Agreement with them is **not** independent verification of the underlying laws or institutional rules. Synthetic policy questions may not generalize to real-world advice. A checker that is logically correct with respect to its encoding can still be wrong if that encoding omits an exception or misstates a threshold. Report abstention rates, selective metrics/coverage, technical failures, and the retained-class distribution alongside headline accuracy.
 
 ## Policy references
 
@@ -256,4 +359,4 @@ Use a fixed benchmark seed (`3892`), preserve `case_id` joins, keep the `dev`/`t
 
 ---
 
-**Research status:** The repository contains genuine executable formal verification and baseline code. Only after collecting real LLM answers and complete model-checker outputs can the team claim measured comparative performance on the final real-answer experiment.
+**Research status (December 2026):** The team completed a genuine real-answer experiment with 240 model-generated responses, 193 checkable claims, and 151 held-out test claims. Z3 achieved **100%** test accuracy relative to the scoped policy oracle, versus **92.72%** for the LLM judge and **74.17%** for the heuristic; the checkers disagreed on **57 of 193** retained cases. These are empirical results on **synthetic policy scenarios**, not a guarantee of real-world legal or disciplinary correctness. See the measured result files and limitations above.

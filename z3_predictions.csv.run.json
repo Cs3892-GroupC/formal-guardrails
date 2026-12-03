@@ -1,0 +1,23 @@
+{
+  "checker": "z3_checker.py",
+  "checker_source_sha256": "08baee6a91cf4b1fe2344cb4c7d4dcaf1c73e66539f1dcdba01e34cdc8b0e414",
+  "completed_utc": "2026-12-03T03:04:13.596227+00:00",
+  "counts": {
+    "INDETERMINATE": 10,
+    "INVALID": 17,
+    "VALID": 166
+  },
+  "input_path": "benchmark_real_llm.csv",
+  "input_sha256": "00a4369a9af4173d7f368e811a4a948be7f8bb0176beca034709e6e0422cb953",
+  "note": "MEASURED means this script executed Z3 checks; never combine with simulated demo predictions.",
+  "policy_ids": {
+    "FMLA": "FMLA_SCOPED_V1",
+    "HONOR_CODE": "HONOR_ACT_V1"
+  },
+  "prediction_path": "z3_predictions.csv",
+  "prediction_sha256": "8c06c3a2fb07c5f3abc7da77892e8c1637f4e59e1b188c9643ff7090500024c4",
+  "solver": "z3-solver",
+  "timeout_ms": 5000,
+  "total_cases": 193,
+  "z3_version": "5.4.1"
+}
