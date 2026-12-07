@@ -19,7 +19,166 @@ These are bounded classroom models, **not** legal eligibility advice or real Hon
 
 **Implementation and real-answer experiment completed.** The repository implements the Z3 policy checker, deterministic heuristic baseline, API-backed LLM response generator and claim extractor, independent LLM-as-judge, benchmark preparation, prediction joining, and evaluation/visualization scripts. The team executed the full pipeline using **genuine `gpt-4o-mini`-generated answers to synthetic benchmark questions** and obtained the measured results below. Z3 and the heuristic run locally without an LLM API; answer generation and LLM judging require an accessible OpenAI-compatible endpoint.
 
-**Keep the evidence together:** When publishing these results, commit the corresponding `llm_answers.csv`, `benchmark_real_llm.csv`, all three prediction CSVs, `measured_predictions.csv`, coverage/exclusion files, and `results/measured_*` artifacts **alongside this README**. The measured results reported here were generated locally by the team; they should not be confused with older `demo_*` plots, which contain **simulated fixtures only**.
+**Published evidence:** The repository contains the corresponding `llm_answers.csv`, `benchmark_real_llm.csv`, all three prediction CSVs, `measured_predictions.csv`, coverage/exclusion files, and `results/measured_*` artifacts **alongside this README**. The measured results reported here were generated locally by the team; they should not be confused with older `demo_*` plots, which contain **simulated fixtures only**.
+
+## Reproduce the headline result (grader quick start)
+
+**Start here if you are grading the project.** All files required to reproduce the **reported held-out test scores** are committed to this repository. You can reproduce them **without an OpenAI API key**. We also provide a separate procedure for a **fresh end-to-end run with new, paid API calls**. These are two different reproduction claims:
+
+| Route | What is recomputed? | API key needed? | Should original scores match? |
+| --- | --- | --- | --- |
+| **A1. Re-score published predictions** | Validation, accuracy, coverage, tables and graphs from committed inputs | **No** | **Yes**, exactly for the committed 151 retained test claims |
+| **A2. Rerun deterministic checkers** | Fresh Z3 and heuristic executions on the **same** 193 published real-LLM claims; combine with published LLM-judge verdicts | **No** | **Yes** for this code, data, and scoped policy model |
+| **B. New end-to-end LLM study** | Fresh answers, fresh claim extraction, fresh Z3/heuristic/judge predictions, and fresh metrics | **Yes** | **Not guaranteed**: new answers, abstentions, and judge outputs may differ |
+
+**Headline metric:** `three_way_accuracy` for `domain=ALL`, `split=test`, `scenario_type=ALL` in `results/measured_summary.csv`. The published test subset contains **151 retained checkable LLM claims** (76 FMLA, 75 Honor Code); the original 240 scenarios yielded 193 checkable claims and 47 extracted `ABSTAIN` responses. All headline percentages below have that same 151-case test denominator.
+
+### Prerequisites (for all routes)
+
+Use **Python 3.10+**, Git, and the committed `requirements.txt` (`z3-solver`, `matplotlib`). These commands are written for **Windows PowerShell**. On Linux or macOS, use your shell's environment-variable syntax and `python3` if needed; the Python script commands and their flags are the same.
+
+```powershell
+# From a new directory; skip git clone/cd if you already cloned the repo.
+git clone https://github.com/Cs3892-GroupC/formal-guardrails.git
+cd formal-guardrails
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+Avoid modifying the source benchmark, published predictions, or `results/measured_*` files when reproducing the original study. The commands below write **new** artifacts into `reproduction/` (a local working directory, not the published evidence).
+
+```powershell
+New-Item -ItemType Directory -Force -Path reproduction | Out-Null
+```
+
+### Route A1 — Recompute the exact published metrics (no new API calls)
+
+```powershell
+python evaluate.py --mode measured --benchmark benchmark_real_llm.csv --predictions measured_predictions.csv --out reproduction/no_api_results
+
+Import-Csv .\reproduction\no_api_results\measured_summary.csv |
+    Where-Object {
+        $_.domain -eq 'ALL' -and
+        $_.split -eq 'test' -and
+        $_.scenario_type -eq 'ALL'
+    } |
+    Select-Object method, n_cases, three_way_accuracy, coverage_on_decidable |
+    Format-Table -AutoSize
+```
+
+The result should be:
+
+| Method | `n_cases` | `three_way_accuracy` | Accuracy | `coverage_on_decidable` |
+| --- | ---: | ---: | ---: | ---: |
+| `z3` | 151 | `1.0` | **100.00%** | `1.0` |
+| `llm_judge` | 151 | `0.92715` | **92.72%** | `1.0` |
+| `heuristic` | 151 | `0.74172` | **74.17%** | `0.74126` |
+
+The evaluation also writes `measured_confusion.csv`, `measured_case_analysis.csv`, `measured_disagreements.csv`, `measured_manifest.json`, and comparison/confusion PNGs inside `reproduction/no_api_results/`. There should be **57 disagreement cases in total** across the full 193-case retained dataset (49 test, 8 dev).
+
+For a **shell-independent** way to print the same headline row (after running the evaluator), use:
+
+```bash
+python -c "import csv; rows=csv.DictReader(open('reproduction/no_api_results/measured_summary.csv',newline='',encoding='utf-8')); [print(r['method'],r['n_cases'],r['three_way_accuracy']) for r in rows if r['domain']=='ALL' and r['split']=='test' and r['scenario_type']=='ALL']"
+```
+
+**What this proves:** This is an independent **recalculation of reported metrics from the committed measured predictions**, not a fresh call to Z3 or the LLM judge. `evaluate.py` checks case IDs, provenance, policies, original questions, and agreement between facts and gold labels; it does not call an LLM. Keep `demo_*` / `demo_predictions.csv` out of this run—they are simulated smoke-test fixtures.
+
+### Route A2 — Rerun Z3 and heuristic on published real-LLM claims (no new API calls)
+
+To check the actual verification code rather than only re-scoring its archived output, rerun the deterministic methods using the same original **193 retained real-LLM claims**. This route deliberately reuses the **published** LLM-judge predictions, since regenerating the LLM judge requires API calls.
+
+```powershell
+python run_z3.py --benchmark benchmark_real_llm.csv --out reproduction/z3_reproduced.csv
+python heuristic_baseline.py --benchmark benchmark_real_llm.csv --out reproduction/heuristic_reproduced.csv
+
+python combine_predictions.py --benchmark benchmark_real_llm.csv --z3 reproduction/z3_reproduced.csv --heuristic reproduction/heuristic_reproduced.csv --judge llm_judge_predictions.csv --out reproduction/measured_reproduced.csv
+
+python evaluate.py --mode measured --benchmark benchmark_real_llm.csv --predictions reproduction/measured_reproduced.csv --out reproduction/rechecked_results
+```
+
+Now inspect `reproduction/rechecked_results/measured_summary.csv` with the PowerShell query above (replace `no_api_results` with `rechecked_results`). Expected: **193 Z3 predictions, 193 heuristic predictions, 579 combined predictions**; the **same 151-case test accuracies** of 100.00%, 92.72%, and 74.17%.
+
+Optionally, validate the committed original input hashes against `results/measured_manifest.json` and the Z3 run evidence in `z3_predictions.csv.run.json`:
+
+```powershell
+Get-FileHash .\benchmark_real_llm.csv -Algorithm SHA256
+Get-FileHash .\measured_predictions.csv -Algorithm SHA256
+```
+
+The committed manifest records the expected SHA-256 values:
+
+- `benchmark_real_llm.csv`: `00a4369a9af4173d7f368e811a4a948be7f8bb0176beca034709e6e0422cb953`
+- `measured_predictions.csv`: `bb7113a88dad448164b1eb5058c0e232dfa94bd581548d4bd4e941798758b043`
+
+Freshly generated files can have different file hashes because of paths, timestamps, serialization, or model behavior; **compare the evaluated metrics and per-case verdicts**, not just newly generated file hashes.
+
+### Route B — Run the whole experiment with fresh API calls (new LLM answers and judge)
+
+**This route incurs API costs and may give different scores.** It starts with the fixed 240-case synthetic benchmark, calls a model once to generate an answer **and again to extract its explicit claim**, runs Z3 and the heuristic on the resulting retained claims, then calls an LLM judge separately on each retained claim. The answer generator in the published study was **`gpt-4o-mini`**. For the example below we also use `gpt-4o-mini` as the **new** judge model, but the original judge model ID is not recorded in the published judge-prediction CSV: **do not claim the historical judge was the same model without confirming the original invocation**.
+
+The new experiment uses `reproduction/fresh_*` paths so it **does not overwrite** the committed data or reported results. Configure an API key *in the current shell*, not in source code or the README:
+
+```powershell
+$env:LLM_API_BASE = 'https://api.openai.com/v1'
+$secureKey = Read-Host 'OpenAI API key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $secureKey).Password
+New-Item -ItemType Directory -Force -Path reproduction | Out-Null
+```
+
+**B1. Generate fresh answers and extract claims.** The five-case pilot and full run write to the **same new output path**, so successful cases are skipped when resuming. Generation uses two separate model calls per case.
+
+```powershell
+python generate_llm_answers.py --benchmark benchmark.csv --model gpt-4o-mini --out reproduction/fresh_llm_answers.csv --errors reproduction/fresh_generation_errors.jsonl --limit 5
+python generate_llm_answers.py --benchmark benchmark.csv --model gpt-4o-mini --out reproduction/fresh_llm_answers.csv --errors reproduction/fresh_generation_errors.jsonl
+
+(Import-Csv .\reproduction\fresh_llm_answers.csv).Count
+```
+
+**Do not proceed until the count is 240**. Rerun the same full command if transient failures caused missing rows. The script resumes by case ID and cannot mix answer models in one output file. Read `reproduction/fresh_generation_errors.jsonl` if errors occur; never commit API secrets.
+
+**B2. Prepare the new real-answer benchmark.** Explicit-claim `ABSTAIN` responses are excluded **and counted**; the new retained case count may differ from the published 193.
+
+```powershell
+python prepare_llm_benchmark.py --benchmark benchmark.csv --llm-answers reproduction/fresh_llm_answers.csv --no-claim-policy exclude --out reproduction/fresh_benchmark.csv --excluded-out reproduction/fresh_excluded.csv --coverage-out reproduction/fresh_claim_coverage.csv
+
+(Import-Csv .\reproduction\fresh_benchmark.csv).Count
+```
+
+**B3. Execute all three checkers on those identical retained cases.** Z3 and the heuristic are local; the LLM judge makes new model calls. The judge also supports a five-case pilot and continuation, but unlike answer generation **it writes failed calls as `ERROR` rows and treats them as completed IDs**; simply rerunning the command will **not** retry those rows.
+
+```powershell
+python run_z3.py --benchmark reproduction/fresh_benchmark.csv --out reproduction/fresh_z3.csv
+python heuristic_baseline.py --benchmark reproduction/fresh_benchmark.csv --out reproduction/fresh_heuristic.csv
+
+python llm_judge.py --benchmark reproduction/fresh_benchmark.csv --model gpt-4o-mini --out reproduction/fresh_llm_judge.csv --errors reproduction/fresh_judge_errors.jsonl --limit 5
+python llm_judge.py --benchmark reproduction/fresh_benchmark.csv --model gpt-4o-mini --out reproduction/fresh_llm_judge.csv --errors reproduction/fresh_judge_errors.jsonl
+
+Import-Csv .\reproduction\fresh_llm_judge.csv | Group-Object status | Select-Object Name, Count | Format-Table
+```
+
+Check that **all retained case IDs have exactly one prediction from each of the three methods**, and investigate any `ERROR`/`TIMEOUT` status; do not recode API failures as `INDETERMINATE`. If the judge has failures, back up the output and remove **only the failed rows** before retrying, or start a new judge-output file after fixing the cause. Note any retries and technical failures in the experiment report.
+
+**B4. Join predictions and evaluate.**
+
+```powershell
+python combine_predictions.py --benchmark reproduction/fresh_benchmark.csv --z3 reproduction/fresh_z3.csv --heuristic reproduction/fresh_heuristic.csv --judge reproduction/fresh_llm_judge.csv --out reproduction/fresh_measured_predictions.csv
+
+python evaluate.py --mode measured --benchmark reproduction/fresh_benchmark.csv --predictions reproduction/fresh_measured_predictions.csv --out reproduction/fresh_results
+
+Import-Csv .\reproduction\fresh_results\measured_summary.csv |
+    Where-Object {
+        $_.domain -eq 'ALL' -and
+        $_.split -eq 'test' -and
+        $_.scenario_type -eq 'ALL'
+    } |
+    Select-Object method, n_cases, three_way_accuracy, coverage_on_decidable |
+    Format-Table -AutoSize
+```
+
+This last table is the **new run's** result; it should be reported with its **new** retained test-case count and claim coverage from `reproduction/fresh_claim_coverage.csv`. It need **not** reproduce exactly 151 test claims, 47 abstentions, or the original LLM judge's 92.72% accuracy. Record the actual answer/extractor/judge models, API endpoint, generation date, prompts, temperature (`0` in `common.py`), token limits, retries, software versions, and any excluded or failed cases. The specific new judge model can be chosen independently; the example above is a comparable new run, not documented proof of the historical judge setup.
+
+**Practical recommendation for graders:** Use **Route A1** to reproduce the precise published headline numbers in one command. Use **Route A2** to rerun the executable Z3 and heuristic checkers independently. Use **Route B** only if you specifically want fresh stochastic/model-backed behavior and have an API key and available quota.
 
 ## Measured experimental results (December 2026)
 
@@ -253,47 +412,19 @@ The third command requires a configured, working model API. Controlled mode comp
 
 ### 3. Final measured comparison (genuine LLM answers)
 
-Use an accessible **OpenAI-compatible Chat Completions** endpoint. On Windows PowerShell, provide the endpoint and secret in your environment rather than saving them in source files:
+For the **complete, copy-and-paste reproduction procedure**, use **[Reproduce the headline result (grader quick start)](#reproduce-the-headline-result-grader-quick-start)** near the top of this README. It has two supported paths:
+
+- **No API calls:** Re-score the published measured predictions or independently rerun Z3 and the heuristic on the same 193 retained real-LLM claims, using the original saved judge predictions.
+- **With fresh API calls:** Generate 240 new responses and extract claims with `gpt-4o-mini`, prepare a fresh retained benchmark, run all three verification methods (including a new LLM judge), and recompute metrics. Outputs are written to `reproduction/` instead of overwriting the evidence submitted with this project.
+
+For the original measured run, **240 genuine answers** yielded **193 retained checkable claims** and **47 excluded `ABSTAIN` responses**. The published headline test results are **151/151 (100.00%) for Z3**, **140/151 (92.72%) for the LLM judge**, and **112/151 (74.17%) for the heuristic**. These are measured results on **synthetic classroom policy scenarios**.
+
+`generate_llm_answers.py` makes a separate answer-generation and explicit-claim-extraction call; neither generation nor checking should read benchmark gold labels. Audit the claim extraction, record the exact models and API settings, and distinguish policy-level `INDETERMINATE` from an answer-level `ABSTAIN` or a technical `ERROR`. `llm_judge.py` saves failed calls as `ERROR` rows and does **not** automatically retry those same IDs on subsequent invocations. The generating model was `gpt-4o-mini`; verify the historical judge model from the original invocation before naming it as a reproducibility fact.
+
+To browse the committed final results in PowerShell:
 
 ```powershell
-$env:LLM_API_BASE = "https://api.openai.com/v1"
-$env:LLM_API_KEY = "YOUR_API_KEY"
-```
-
-Use a supported model ID and available API quota (a ChatGPT subscription does not grant API billing credits). `common.py` also supports a trusted local OpenAI-compatible endpoint; see [README_YUMIKO.md](README_YUMIKO.md). Never commit secrets or `.env` files. For a safer interactive PowerShell key entry, instead of placing the key directly in command history, use `$secureKey = Read-Host 'API key' -AsSecureString` and `$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $secureKey).Password`.
-
-For the team's completed response-generation run, the answer model was **`gpt-4o-mini`**. Replace `YOUR_ANSWER_MODEL` with `gpt-4o-mini` to reproduce that step with fresh outputs. Replace `YOUR_JUDGE_MODEL` with the **actual judge model chosen for the new run**; document it so the provenance is unambiguous.
-
-```powershell
-# Pilot first; a full run resumes without duplicating completed case IDs
-python generate_llm_answers.py --benchmark benchmark.csv --model YOUR_ANSWER_MODEL --limit 5
-python generate_llm_answers.py --benchmark benchmark.csv --model YOUR_ANSWER_MODEL
-
-# Import real answers, retain only checkable claims, and record exclusions
-python prepare_llm_benchmark.py --benchmark benchmark.csv --llm-answers llm_answers.csv --no-claim-policy exclude --out benchmark_real_llm.csv --excluded-out excluded_llm_answers.csv
-
-# Check identical retained cases with each of the three methods
-python run_z3.py --benchmark benchmark_real_llm.csv --out z3_predictions.csv
-python heuristic_baseline.py --benchmark benchmark_real_llm.csv --out heuristic_predictions.csv
-python llm_judge.py --benchmark benchmark_real_llm.csv --model YOUR_JUDGE_MODEL --out llm_judge_predictions.csv
-
-# Join the three outputs and calculate measured metrics
-python combine_predictions.py --benchmark benchmark_real_llm.csv --z3 z3_predictions.csv --heuristic heuristic_predictions.csv --judge llm_judge_predictions.csv --out measured_predictions.csv
-python evaluate.py --mode measured --benchmark benchmark_real_llm.csv --predictions measured_predictions.csv --out results
-```
-
-`generate_llm_answers.py` makes genuine model calls for answer generation and **separate automated extraction calls** for one explicit claim. It never gives the generation model benchmark gold labels or synthetic template answers. Audit a sample of extracted claims manually; record the actual model version/ID, prompt, date, temperature and token settings. If the answer does not commit to a checkable conclusion, extraction may return `ABSTAIN`; the preparation script logs and excludes these cases when `--no-claim-policy exclude` is set. The completed run retained **193 of 240** answers. `llm_judge.py` treats failed API requests as `ERROR`, not as a policy no-decision. Check error logs and ensure every retained case has predictions from all three methods.
-
-To inspect the completed results in PowerShell:
-
-```powershell
-# Overall held-out test comparison
 Import-Csv .\results\measured_summary.csv | Where-Object { $_.domain -eq 'ALL' -and $_.split -eq 'test' -and $_.scenario_type -eq 'ALL' } | Select-Object method,n_cases,three_way_accuracy,coverage_on_decidable,f1_invalid_on_covered | Format-Table -AutoSize
-
-# Per-domain held-out test comparison
-Import-Csv .\results\measured_summary.csv | Where-Object { $_.domain -ne 'ALL' -and $_.split -eq 'test' -and $_.scenario_type -eq 'ALL' } | Select-Object method,domain,n_cases,three_way_accuracy,coverage_on_decidable,f1_invalid_on_covered | Format-Table -AutoSize
-
-# Inspect disagreements and open charts
 Import-Csv .\results\measured_disagreements.csv | Select-Object -First 5 | Format-List
 explorer .\results
 ```
